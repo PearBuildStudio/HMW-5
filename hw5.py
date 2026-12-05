@@ -20,12 +20,12 @@ def main():
     choice = 0
 
     shelter_inventory = {
-        1 : {"Name":"Fluffy", "Species": "cat", "Breed": "Persian", "Primary color": "white", "Secondary color": "orange", "Gender": "female", "Spayed or Neutered": "yes", "Adopted": "no"},
-        2 : {"Name":"Bucky", "Species": "dog", "Breed": "mixed", "Primary color": "brown", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes", "Adopted": "no"},
-        3 : {"Name":"Snoopy", "Species": "dog", "Breed": "beagle", "Primary color": "white", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes", "Adopted": "no"},    
-        4 : {"Name":"Juno", "Species": "cat", "Breed": "DSH", "Primary color": "black", "Secondary color": "none", "Gender": "male", "Spayed or Neutered": "yes", "Adopted": "no"},
-        5 : {"Name":"Milo", "Species": "cat", "DSH": "Persian", "Primary color": "orange", "Secondary color": "tabby", "Gender": "male", "Spayed or Neutered": "yes", "Adopted": "no"},
-        6 : {"Name":"Patches", "Species": "dog", "Breed": "mixed", "Primary color": "white", "Secondary color": "brown", "Gender": "female", "Spayed or Neutered": "yes", "Adopted": "no"}
+        1 : {"Name":"Fluffy", "Species": "cat", "Breed": "Persian", "Primary color": "white", "Secondary color": "orange", "Gender": "female", "Spayed or Neutered": "yes"},
+        2 : {"Name":"Bucky", "Species": "dog", "Breed": "mixed", "Primary color": "brown", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},
+        3 : {"Name":"Snoopy", "Species": "dog", "Breed": "beagle", "Primary color": "white", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},    
+        4 : {"Name":"Juno", "Species": "cat", "Breed": "DSH", "Primary color": "black", "Secondary color": "none", "Gender": "male", "Spayed or Neutered": "yes"},
+        5 : {"Name":"Milo", "Species": "cat", "DSH": "Persian", "Primary color": "orange", "Secondary color": "tabby", "Gender": "male", "Spayed or Neutered": "yes"},
+        6 : {"Name":"Patches", "Species": "dog", "Breed": "mixed", "Primary color": "white", "Secondary color": "brown", "Gender": "female", "Spayed or Neutered": "yes"}
     }
     
     while choice != 4:
