@@ -9,7 +9,39 @@
 def display_adoptable(animals, species):
 
 def select_pet(animals):
-
+    species = input("Do you want a cat, a dog, or another animal?")
+    species = species.lower()
+    count = 0
+    for animal in animals:
+        if animals[animal]["Species"] == species:
+            count += 1
+    if count == 0:
+        print(f"There are no {species} in the shelter at this time. Please try again later.")
+    else:
+        print(f"There are {count} {species}s available at this time.")
+        gender = input(f"Are you looking for a female or a male {species}? Enter 'all' if you don't have a preference. ")
+        gender = gender.lower()
+        count = 0
+        for animal in animals:
+            if animals[animal]["Species"] == species and animals[animal]["Gender"] == gender:
+                count += 1
+                print(f"ID#: {animal}: Name: {animals[animal]['Name']}, Breed: {animals[animal]['Breed']}, Color: {animals[animal]['Primary color']}, Spayed or neutered? {animals[animal]['Spayed or Neutered']}")
+        if count == 0:
+            print(f"There are no {gender} {species}s in the shelter at this time. Please try again later.")
+        else:
+            print(f"There are {count} {gender} {species}s available for adoption.")
+            choice = input("Do you want to adopt one of these animals? Enter yes or no: ")
+            choice = choice.lower()
+            if choice == "no":
+                print("OK. Thank you for your interest. Please come back soon.")
+            elif choice == "yes":
+                pet = input("Enter the ID number for the pet you wish to adopt: ")
+                if pet.isdigit():
+                    print(f"Congratulations! {animals[int(pet)]['Name']} is your new pet.")
+                    del animals[int(pet)]
+            else:
+                print("Invalid input")
+            
 def enter_animal(animals):
 
 def read_from_file():
@@ -18,13 +50,13 @@ def save_to_file(animals):
 
 def main():
     choice = 0
-
+    #read_from_file()
     shelter_inventory = {
         1 : {"Name":"Fluffy", "Species": "cat", "Breed": "Persian", "Primary color": "white", "Secondary color": "orange", "Gender": "female", "Spayed or Neutered": "yes"},
         2 : {"Name":"Bucky", "Species": "dog", "Breed": "mixed", "Primary color": "brown", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},
         3 : {"Name":"Snoopy", "Species": "dog", "Breed": "beagle", "Primary color": "white", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},    
         4 : {"Name":"Juno", "Species": "cat", "Breed": "DSH", "Primary color": "black", "Secondary color": "none", "Gender": "male", "Spayed or Neutered": "yes"},
-        5 : {"Name":"Milo", "Species": "cat", "DSH": "Persian", "Primary color": "orange", "Secondary color": "tabby", "Gender": "male", "Spayed or Neutered": "yes"},
+        5 : {"Name":"Milo", "Species": "cat", "Breed": "DSH", "Primary color": "orange", "Secondary color": "tabby", "Gender": "male", "Spayed or Neutered": "yes"},
         6 : {"Name":"Patches", "Species": "dog", "Breed": "mixed", "Primary color": "white", "Secondary color": "brown", "Gender": "female", "Spayed or Neutered": "yes"}
     }
     
