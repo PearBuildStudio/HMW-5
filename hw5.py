@@ -7,6 +7,7 @@
 # 3. User can select an animal to adopt based on the animal's characteristics of species, color, gender, and spayed/neutered status
 
 def display_adoptable(animals, species):
+  return
 
 def select_pet(animals):
     species = input("Do you want a cat, a dog, or another animal?")
@@ -43,10 +44,13 @@ def select_pet(animals):
                 print("Invalid input")
             
 def enter_animal(animals):
+  return
 
 def read_from_file():
+  return
 
 def save_to_file(animals):
+  return
 
 def main():
     choice = 0
