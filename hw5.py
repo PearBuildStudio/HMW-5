@@ -44,7 +44,18 @@ def select_pet(animals):
                 print("Invalid input")
             
 def enter_animal(animals):
-  return
+  #Generates a new unique integer ID
+  new_id = max(animals.keys()) + 1 if animals else 1
+
+  #Ask about all the details on the animals
+  name = input("Enter the animal's name: ")
+  species = input("Enter the species (e. g., cat, dog): ").lower()
+  breed = input("Enter the breed: ")
+  primary_color = input("Enter the primary color: ").lower()
+  secondary_color = input("Enter the secondary color (or 'none'): ").lower()
+  gender = input("Enter the gender (male/female): ").lower()
+  spayed_neutered = input("Is the animal spayed or neutered? (yes/no): ").lower()
+  
 
 def read_from_file():
   return
