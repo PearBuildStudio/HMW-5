@@ -93,7 +93,15 @@ def read_from_file():
 
 
 def save_to_file(animals):
-  return
+  with open("shelter_inventory.txt", "w") as file:
+      for animal_id, info in animals.item():
+          line = (
+              f"{animal_id},{info['Name']},{info['Species']},"
+              f"{info['Breed']},{info['Primary color']},"
+              f"{info['Spayed or Neutered']}\n"
+          )
+          file.write(line)
+  print("Inventory sucessfully saved.")
 
 def main():
     choice = 0
