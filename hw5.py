@@ -55,6 +55,19 @@ def enter_animal(animals):
   secondary_color = input("Enter the secondary color (or 'none'): ").lower()
   gender = input("Enter the gender (male/female): ").lower()
   spayed_neutered = input("Is the animal spayed or neutered? (yes/no): ").lower()
+
+  #Add the new entry to the dictionary 
+  animals[new_id] = {
+      "Name": name,
+      "Species": species,
+      "Breed": breed,
+      "Primary color": primary_color,
+      "Secondary color": secondary_color,
+      "Gender": gender,
+      "Spayed or Neutered": spayed_neutered
+  }
+
+  print(f"{name} has been added to the shelter inventory with ID #{new_id}.")
   
 
 def read_from_file():
