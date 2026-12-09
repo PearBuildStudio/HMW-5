@@ -152,7 +152,7 @@ def enter_animal(animals):
 def read_from_file():
     animals = {}
     try:
-        with open("shelter_inventory.txt", "r") as file:
+        with open("shelter_inventory.csv", "r") as file:
             for line in file:
                 parts = line.strip().split(",")
                 if len(parts) == 8:
@@ -172,7 +172,7 @@ def read_from_file():
 
 
 def save_to_file(animals):
-    with open("shelter_inventory.txt", "w") as file:
+    with open("shelter_inventory.csv", "w") as file:
         for animal_id, info in animals.items():
             line = (
                 f"{animal_id},{info['Name']},{info['Species']},"
@@ -185,17 +185,6 @@ def save_to_file(animals):
 
 def main():
     shelter_inventory = read_from_file()
-
-    # Load default animals if no saved file existed or file was empty
-    if not shelter_inventory:
-        shelter_inventory = {
-            1: {"Name": "Fluffy", "Species": "cat", "Breed": "Persian", "Primary color": "white", "Secondary color": "orange", "Gender": "female", "Spayed or Neutered": "yes"},
-            2: {"Name": "Bucky", "Species": "dog", "Breed": "mixed", "Primary color": "brown", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},
-            3: {"Name": "Snoopy", "Species": "dog", "Breed": "beagle", "Primary color": "white", "Secondary color": "black", "Gender": "male", "Spayed or Neutered": "yes"},
-            4: {"Name": "Juno", "Species": "cat", "Breed": "DSH", "Primary color": "black", "Secondary color": "none", "Gender": "male", "Spayed or Neutered": "yes"},
-            5: {"Name": "Milo", "Species": "cat", "Breed": "DSH", "Primary color": "orange", "Secondary color": "tabby", "Gender": "male", "Spayed or Neutered": "yes"},
-            6: {"Name": "Patches", "Species": "dog", "Breed": "mixed", "Primary color": "white", "Secondary color": "brown", "Gender": "female", "Spayed or Neutered": "yes"}
-        }
 
     choice = ""
     while choice != "4":
@@ -223,5 +212,5 @@ def main():
             print("Invalid entry. Try again.")
 
 
-if __name__ == "__main__":
-    main()
+
+main()
