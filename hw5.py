@@ -7,6 +7,7 @@
 # 3. User can select an animal to adopt based on the animal's characteristics of species, color, gender, and spayed/neutered status
 
 def display_adoptable(animals, species):
+  return
 
 def select_pet(animals):
     species = input("Do you want a cat, a dog, or another animal?")
@@ -43,10 +44,64 @@ def select_pet(animals):
                 print("Invalid input")
             
 def enter_animal(animals):
+    #Generates a new unique integer ID
+    new_id = max(animals.keys()) + 1 if animals else 1
+
+    #Ask about all the details on the animals
+    name = input("Enter the animal's name: ")
+    species = input("Enter the species (e. g., cat, dog): ").lower()
+    breed = input("Enter the breed: ")
+    primary_color = input("Enter the primary color: ").lower()
+    secondary_color = input("Enter the secondary color (or 'none'): ").lower()
+    gender = input("Enter the gender (male/female): ").lower()
+    spayed_neutered = input("Is the animal spayed or neutered? (yes/no): ").lower()
+
+    #Add the new entry to the dictionary 
+    animals[new_id] = {
+        "Name": name,
+        "Species": species,
+        "Breed": breed,
+        "Primary color": primary_color,
+        "Secondary color": secondary_color,
+        "Gender": gender,
+        "Spayed or Neutered": spayed_neutered
+    }
+
+    print(f"{name} has been added to the shelter inventory with ID #{new_id}.")
+    
 
 def read_from_file():
+    animals = {}
+    try: 
+        with open("shelter_inventory.txt", "r") as file: 
+            for line in file:
+                parts = line.strip().split(",")
+                if len(parts) == 8:
+                    animals_id = int(parts[0])
+                    animals[animal_id] = {
+                        "Name": parts[1],
+                        "Species": parts[2],
+                        "Breed": parts[3],
+                        "Primary color": parts[4],
+                        "Secondary color": parts[5],
+                        "Gender": parts[6],
+                        "Spayed or Neutered": parts[7]
+                    }
+    except FileNotFoundError:
+        print("No saved inventory file found.")
+    return animals 
+
 
 def save_to_file(animals):
+  with open("shelter_inventory.txt", "w") as file:
+      for animal_id, info in animals.item():
+          line = (
+              f"{animal_id},{info['Name']},{info['Species']},"
+              f"{info['Breed']},{info['Primary color']},"
+              f"{info['Spayed or Neutered']}\n"
+          )
+          file.write(line)
+  print("Inventory sucessfully saved.")
 
 def main():
     choice = 0
