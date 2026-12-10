@@ -79,48 +79,39 @@ def display_adoptable(animals, species):
 
 
 def select_pet(animals):
-    species = input("Do you want a cat, a dog, or another animal? ").lower()
-    count = sum(1 for info in animals.values() if info["Species"].lower() == species)
-
+    species = input("Do you want a cat, a dog, or another animal?")
+    species = species.lower()
+    count = 0
+    for animal in animals:
+        if animals[animal]["Species"] == species:
+            count += 1
     if count == 0:
-        print(f"There are no {species}s in the shelter at this time. Please try again later.")
-        return
-
-    print(f"There are {count} {species}(s) available at this time.")
-    gender = input(
-        f"Are you looking for a female or a male {species}? Enter 'all' if you don't have a preference: "
-    ).lower()
-
-    matching_ids = []
-    for animal_id, info in animals.items():
-        if info["Species"].lower() == species and (gender == "all" or info["Gender"].lower() == gender):
-            matching_ids.append(animal_id)
-            print(
-                f"ID#: {animal_id}: Name: {info['Name']}, Breed: {info['Breed']}, "
-                f"Color: {info['Primary color']}, Gender: {info['Gender']}, "
-                f"Spayed or neutered? {info['Spayed or Neutered']}"
-            )
-
-    if not matching_ids:
-        print(f"There are no {gender} {species}s in the shelter at this time. Please try again later.")
-        return
-
-    print(f"There are {len(matching_ids)} matching {species}(s) available for adoption.")
-    choice = input("Do you want to adopt one of these animals? Enter yes or no: ").lower()
-
-    if choice == "no":
-        print("OK. Thank you for your interest. Please come back soon.")
-    elif choice == "yes":
-        pet = input("Enter the ID number for the pet you wish to adopt: ")
-        if pet.isdigit() and int(pet) in matching_ids:
-            pet_id = int(pet)
-            print(f"Congratulations! {animals[pet_id]['Name']} is your new pet.")
-            del animals[pet_id]
-        else:
-            print("Invalid pet ID. Please choose an ID from the list above.")
+        print(f"There are no {species} in the shelter at this time. Please try again later.")
     else:
-        print("Invalid input.")
-
+        print(f"There are {count} {species}s available at this time.")
+        gender = input(f"Are you looking for a female or a male {species}? Enter 'all' if you don't have a preference. ")
+        gender = gender.lower()
+        count = 0
+        for animal in animals:
+            if animals[animal]["Species"] == species and animals[animal]["Gender"] == gender:
+                count += 1
+                print(f"ID#: {animal}: Name: {animals[animal]['Name']}, Breed: {animals[animal]['Breed']}, Color: {animals[animal]['Primary color']}, Spayed or neutered? {animals[animal]['Spayed or Neutered']}")
+        if count == 0:
+            print(f"There are no {gender} {species}s in the shelter at this time. Please try again later.")
+        else:
+            print(f"There are {count} {gender} {species}s available for adoption.")
+            choice = input("Do you want to adopt one of these animals? Enter yes or no: ")
+            choice = choice.lower()
+            if choice == "no":
+                print("OK. Thank you for your interest. Please come back soon.")
+            elif choice == "yes":
+                pet = input("Enter the ID number for the pet you wish to adopt: ")
+                if pet.isdigit():
+                    print(f"Congratulations! {animals[int(pet)]['Name']} is your new pet.")
+                    del animals[int(pet)]
+            else:
+                print("Invalid input")
+            
 
 def enter_animal(animals):
     # Generates a new unique integer ID
